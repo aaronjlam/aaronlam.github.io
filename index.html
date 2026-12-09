@@ -7,408 +7,500 @@
 <meta name="description" content="Aaron Lam: IT Engineer pivoting to cybersecurity. Experience in identity and access management, vulnerability remediation and endpoint security.">
 <style>
   :root {
-    --bg: #0b0f14;
-    --panel: #111820;
-    --panel-2: #151e28;
-    --line: #1f2a37;
-    --text: #d6e2ee;
-    --muted: #7d8ea3;
-    --green: #39ff88;
-    --cyan: #5ad8ff;
-    --amber: #ffb84d;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --paper: #f7f6f2;
+    --card: #ffffff;
+    --ink: #1b1f27;
+    --text: #2c323c;
+    --muted: #646b78;
+    --line: #e2e0d9;
+    --accent: #0f5c6e;
+    --accent-soft: #e6f0f2;
+    --serif: "Georgia", "Times New Roman", "Cambria", serif;
     --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   body {
     margin: 0;
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.7;
     color: var(--text);
-    background-color: var(--bg);
-    background-image:
-      linear-gradient(rgba(57, 255, 136, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(57, 255, 136, 0.04) 1px, transparent 1px);
-    background-size: 32px 32px;
-    min-height: 100vh;
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { color: var(--green); text-decoration: underline; }
-  code, .mono { font-family: var(--mono); }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+  p { margin: 0 0 14px; }
 
-  /* Terminal window hero */
-  .hero-wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 56px 24px 0;
+  /* Reading progress */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 10;
   }
-  .terminal {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  /* Intro */
+  .intro {
+    background: var(--ink);
+    color: #e9ecf1;
+    padding: 96px 24px 84px;
   }
-  .terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: var(--panel-2);
-    border-bottom: 1px solid var(--line);
-    font-family: var(--mono);
+  .intro-inner { max-width: 820px; margin: 0 auto; }
+  .eyebrow {
     font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-  .dot.r { background: #ff5f57; }
-  .dot.y { background: #febc2e; }
-  .dot.g { background: #28c840; }
-  .terminal-bar .title { margin-left: 10px; }
-  .terminal-body {
-    padding: 22px 24px 26px;
-    font-family: var(--mono);
-    font-size: 0.95rem;
-  }
-  .prompt { color: var(--green); }
-  .cmd { color: var(--text); }
-  .out { color: var(--muted); margin: 6px 0 0; }
-  .out .key { color: var(--amber); }
-  .name {
-    margin: 18px 0 4px;
-    font-family: var(--sans);
-    font-size: clamp(2rem, 5vw, 2.8rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #fff;
-  }
-  .tagline { color: var(--cyan); margin: 0 0 6px; }
-  .links a { margin-right: 14px; }
-  .cursor {
-    display: inline-block;
-    width: 9px;
-    height: 1.1em;
-    background: var(--green);
-    vertical-align: text-bottom;
-    animation: blink 1.1s step-end infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  main {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 24px 64px;
-  }
-  section { margin-top: 44px; }
-  h2 {
-    font-family: var(--mono);
-    font-size: 1rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9cc9d4;
+    margin: 0 0 14px;
     font-weight: 600;
-    color: var(--green);
-    margin: 0 0 18px;
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--line);
   }
-  h2::before { content: "# "; color: var(--muted); }
-  h3 { margin: 0; font-size: 1.05rem; color: #fff; font-weight: 600; }
-
-  .role {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 16px;
-    margin-bottom: 4px;
-  }
-  .date {
-    font-family: var(--mono);
-    color: var(--amber);
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-  .company { color: var(--cyan); font-family: var(--mono); font-size: 0.9rem; margin-bottom: 6px; }
-  .job { margin-bottom: 26px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-  ul { margin: 8px 0 0; padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  li::marker { color: var(--green); }
-  .job p { margin: 6px 0 0; color: var(--muted); }
-  .job .role a { font-family: var(--mono); font-size: 0.85rem; }
-
-  .summary .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--green);
-    border-radius: 8px;
-    padding: 18px 20px;
-  }
-  .summary p { margin: 0 0 14px; }
-  .summary p:last-child { margin-bottom: 0; }
-  .seeking {
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    color: var(--green);
-    margin-top: 16px !important;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-  }
-  .skill-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-  .skill-card strong {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 0.92rem;
+  .intro h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.1;
+    margin: 0 0 14px;
     color: #fff;
   }
-  .skill-card strong::before { content: "> "; color: var(--green); font-family: var(--mono); }
-  .skill-card span { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
-
-  .certs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
+  .intro .headline {
+    font-size: 1.25rem;
+    color: #cfd6e0;
+    margin: 0 0 28px;
+    max-width: 620px;
   }
-  .cert {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-  .cert strong { display: block; color: #fff; }
-  .cert .issuer { color: var(--cyan); font-family: var(--mono); font-size: 0.85rem; }
-  .cert .when { color: var(--amber); font-family: var(--mono); font-size: 0.8rem; }
-
-  .achievement {
-    margin-top: 12px;
-    background: rgba(57, 255, 136, 0.06);
-    border: 1px solid rgba(57, 255, 136, 0.25);
-    padding: 10px 14px;
-    border-radius: 6px;
-    color: var(--text);
-  }
-  .achievement strong { color: var(--green); }
-
-  .edu-item {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 14px;
-  }
-  .edu-item .school { font-weight: 600; color: #fff; }
-  .edu-item .detail { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
-
-  .competencies {
+  .intro .contact a { color: #9cc9d4; border-bottom-color: rgba(156,201,212,0.4); }
+  .intro .contact { font-size: 0.95rem; color: #aab3c0; margin: 0; }
+  .highlights {
     list-style: none;
     padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    margin: 0 0 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
   }
-  .competencies li {
-    background: var(--panel);
-    border: 1px solid var(--line);
+  .highlights li {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 6px;
-    padding: 6px 12px;
-    margin: 0;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--text);
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    color: #d7dde6;
+    line-height: 1.45;
   }
-  .competencies li::before { content: "$ "; color: var(--green); }
+  .highlights strong { display: block; color: #9cc9d4; font-size: 1.05rem; margin-bottom: 2px; }
 
-  footer {
-    font-family: var(--mono);
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.82rem;
-    padding: 24px;
+  /* Layout */
+  main { max-width: 820px; margin: 0 auto; padding: 0 24px 40px; }
+  .chapter {
+    padding: 64px 0 8px;
     border-top: 1px solid var(--line);
   }
+  .chapter:first-of-type { border-top: none; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .chapter-num {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .chapter h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.9rem;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.2;
+  }
 
-  @media (max-width: 560px) {
-    .hero-wrap { padding: 32px 16px 0; }
-    main { padding: 0 16px 48px; }
-    .terminal-body { padding: 18px 16px 22px; }
-    .role { flex-direction: column; }
+  /* Summary */
+  .lede {
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+  .seeking {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 0.97rem;
+  }
+  .seeking strong { color: var(--accent); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 36px;
+    list-style: none;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--line);
+  }
+  .stop { position: relative; margin-bottom: 36px; }
+  .stop::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--accent);
+    box-sizing: border-box;
+  }
+  .stop.current::before { background: var(--accent); }
+  .stop-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 2px;
+  }
+  .stop-title { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); margin: 0; line-height: 1.3; }
+  .stop-date { font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+  .stop-org { font-weight: 600; color: var(--accent); margin: 0 0 10px; font-size: 0.97rem; }
+  .stop ul { margin: 0; padding-left: 20px; }
+  .stop li { margin-bottom: 8px; }
+  .stop li::marker { color: var(--accent); }
+  .stop .highlight {
+    margin-top: 14px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: 0.97rem;
+  }
+  .stop .highlight strong { color: var(--ink); }
+
+  .era-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-weight: 600;
+  }
+
+  /* Skills */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .skill-group h3 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .skill-group p { margin: 0; font-size: 0.96rem; color: var(--text); }
+
+  /* Certifications */
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .cert {
+    border-left: 3px solid var(--accent);
+    background: var(--card);
+    border-radius: 4px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cert strong { display: block; color: var(--ink); font-size: 1rem; }
+  .cert .issuer { font-size: 0.9rem; color: var(--muted); }
+  .cert .when { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+
+  /* Projects */
+  .projects { display: grid; gap: 16px; }
+  .project {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 22px;
+  }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; margin: 0 0 6px; color: var(--ink); }
+  .project p { margin: 0 0 8px; font-size: 0.97rem; }
+  .project .visit { font-size: 0.92rem; font-weight: 600; }
+
+  /* Education */
+  .edu { margin-bottom: 18px; }
+  .edu strong { display: block; color: var(--ink); font-size: 1.05rem; }
+  .edu .when { font-size: 0.9rem; color: var(--muted); }
+  .edu .detail { font-size: 0.96rem; margin-top: 4px; }
+
+  /* Competencies */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .tags li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.93rem;
+    color: var(--text);
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 64px;
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .closing p { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); margin: 0 0 10px; }
+  .closing .contact a { font-size: 0.97rem; }
+
+  /* Reveal on scroll (only when JavaScript runs; content is visible without it) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .intro { padding: 64px 20px 56px; }
+    main { padding: 0 20px 32px; }
+    .chapter { padding-top: 48px; }
+    .chapter h2 { font-size: 1.6rem; }
+    .stop-meta { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
   }
 
   @media print {
-    body { background: #fff; color: #111; }
-    .terminal { box-shadow: none; }
-    .job, .cert, .skill-card, .edu-item, .competencies li { background: #fff; }
-    h2, .prompt, .date, .company, .skill-card strong, .cert .when { color: #111; }
-    .cursor { display: none; }
-    section { break-inside: avoid; margin-top: 24px; }
-    footer { display: none; }
+    body { background: #fff; font-size: 11pt; }
+    .progress { display: none; }
+    .intro { background: none; color: var(--ink); padding: 0 0 16px; }
+    .intro h1 { color: var(--ink); }
+    .intro .headline, .intro .contact, .intro .contact a, .eyebrow { color: var(--muted); }
+    .chapter { break-inside: avoid; padding-top: 24px; }
+    .skill-group, .cert, .project, .stop .highlight { background: #fff; }
+    .js .reveal { opacity: 1; transform: none; }
+    .closing { display: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="hero-wrap">
-  <div class="terminal">
-    <div class="terminal-bar">
-      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-      <span class="title">aaron@resume: ~</span>
-    </div>
-    <div class="terminal-body">
-      <div><span class="prompt">aaron@resume:~$</span> <span class="cmd">whoami</span></div>
-      <div class="name">Aaron Lam</div>
-      <div class="tagline">IT Engineer pivoting to Cybersecurity</div>
-      <div class="out">
-        <span class="key">status</span>: Open to IT Security Engineer, Information Security Analyst and GRC roles
-      </div>
-      <div class="links out">
-        <span class="key">linkedin</span>: <a href="https://linkedin.com/in/aaronlam443">linkedin.com/in/aaronlam443</a>
-      </div>
-      <div style="margin-top:14px;"><span class="prompt">aaron@resume:~$</span> <span class="cursor"></span></div>
-    </div>
+<div class="progress" id="progress"></div>
+
+<header class="intro">
+  <div class="intro-inner">
+    <p class="eyebrow">Curriculum Vitae</p>
+    <h1>Aaron Lam</h1>
+    <p class="headline">Security-focused IT Engineer with 10 years across access management, vulnerability remediation and incident escalation. Targeting IT Security Engineer, Information Security Analyst and GRC roles.</p>
+    <ul class="highlights" aria-label="Key highlights">
+      <li><strong>10 yrs</strong> IT operations and security support</li>
+      <li><strong>Led</strong> phased endpoint recovery during the 2024 CrowdStrike outage</li>
+      <li><strong>Daily</strong> vulnerability remediation workflows (Keep IT Secure 24)</li>
+      <li><strong>Certified</strong> CompTIA A+ and Google Cybersecurity Specialization</li>
+    </ul>
+    <p class="contact"><a href="https://linkedin.com/in/aaronlam443">linkedin.com/in/aaronlam443</a></p>
   </div>
-</div>
+</header>
 
 <main>
 
-  <section class="summary" id="summary">
-    <h2>career_summary</h2>
-    <div class="panel">
-      <p>IT Engineer with 10 years of operational and end user support experience, now pivoting to cybersecurity. Recognized for analytical problem-solving, proactive risk mitigation and cross-functional collaboration in fast-paced technical environments.</p>
-      <p>Skilled in applying security best practices to IT ecosystems, including access management, incident escalation and vulnerability remediation. Adept at strengthening system resilience, optimizing operational efficiency and aligning IT processes with cybersecurity standards and compliance frameworks.</p>
+  <section class="chapter" id="summary">
+    <div class="chapter-head"><span class="chapter-num">01</span><h2>Summary</h2></div>
+    <p class="lede reveal">IT Engineer with 10 years of operational and end user support experience, now pivoting to cybersecurity. Recognized for analytical problem-solving, proactive risk mitigation and cross-functional collaboration in fast-paced technical environments.</p>
+    <p class="reveal">Skilled in applying security best practices to IT ecosystems, including access management, incident escalation and vulnerability remediation. Adept at strengthening system resilience, optimizing operational efficiency and aligning IT processes with cybersecurity standards and compliance frameworks.</p>
+    <div class="seeking reveal"><strong>Seeking roles in:</strong> IT Security Engineer, Information Security Analyst, and Governance, Risk &amp; Compliance (GRC). Open to discussing roles that combine hands-on security operations with compliance and policy work.</div>
+  </section>
+
+  <section class="chapter" id="journey">
+    <div class="chapter-head"><span class="chapter-num">02</span><h2>Career Journey</h2></div>
+    <p class="era-label reveal">2013 – Present</p>
+
+    <ol class="timeline">
+
+      <li class="stop reveal current">
+        <div class="stop-meta"><h3 class="stop-title">Senior IT Engineer</h3><span class="stop-date">Nov 2024 – Present</span></div>
+        <p class="stop-org">Tata Consultancy Services Asia Pacific</p>
+        <ul>
+          <li><strong>Architected and deployed IT solutioning</strong> that met strict compliance and best practices of security standards, aligned with organizational policies while addressing customer needs through tailored implementations.</li>
+          <li><strong>Manage daily vulnerability remediation workflows</strong> within the Keep IT Secure 24 portal, swiftly mitigating critical infrastructure risks and configuration drifts.</li>
+          <li><strong>Collaborated closely with the IT security team</strong> to remediate scanned and reported vulnerabilities on end user devices.</li>
+        </ul>
+      </li>
+
+      <li class="stop reveal">
+        <div class="stop-meta"><h3 class="stop-title">IT Engineer (Contract)</h3><span class="stop-date">Aug 2023 – Nov 2024</span></div>
+        <p class="stop-org">Olam International</p>
+        <ul>
+          <li>Conducted <strong>on-site technical analysis and incident troubleshooting</strong> across <strong>Windows systems, network and infrastructure components</strong>, delivering secure and stable IT solutions while minimizing operational risk and adhering to security best practices.</li>
+          <li>Collaborated closely with <strong>cross-functional infrastructure and security teams</strong> to <strong>identify, assess and remediate endpoint and system vulnerabilities</strong>, including planning and executing <strong>patch management</strong> activities in production environments.</li>
+        </ul>
+        <div class="highlight"><strong>Key achievement:</strong> Designed and executed a <strong>phased recovery and remediation plan</strong> that restored endpoints and business operations during the <strong>2024 CrowdStrike outage</strong>, coordinating batch-based recovery until full-service restoration.</div>
+      </li>
+
+      <li class="stop reveal">
+        <div class="stop-meta"><h3 class="stop-title">IT Helpdesk (Contract)</h3><span class="stop-date">Nov 2019 – Aug 2023</span></div>
+        <p class="stop-org">UOB</p>
+        <ul>
+          <li><strong>Administered and enforced access control policies</strong> across enterprise IT infrastructure, including user account provisioning, modification and deprovisioning within the <strong>Active Directory environment</strong>.</li>
+          <li><strong>Deployed and configured Trend Micro Endpoint</strong> on end user devices.</li>
+        </ul>
+      </li>
+
+      <li class="stop reveal">
+        <div class="stop-meta"><h3 class="stop-title">IT Helpdesk (Contract)</h3><span class="stop-date">Jun 2017 – Nov 2019</span></div>
+        <p class="stop-org">NCS</p>
+        <ul>
+          <li>Supported <strong>Identity and Access Management (IAM)</strong> operations, administering, modifying and deprovisioning user accounts in accordance with organizational security policies and standards.</li>
+          <li><strong>Monitored security alerts</strong>, documented events, and promptly escalated suspected security threats to the support team.</li>
+        </ul>
+      </li>
+
+      <li class="stop reveal">
+        <div class="stop-meta"><h3 class="stop-title">IT Helpdesk</h3><span class="stop-date">Apr 2013 – May 2017</span></div>
+        <p class="stop-org">IDS Sdn. Bhd. (Malaysia)</p>
+        <ul>
+          <li>Administered <strong>Role-Based Access Control (RBAC)</strong>, provisioning and maintaining role-specific system access in accordance with least-privilege principles.</li>
+          <li>Performed <strong>24/7 continuous monitoring of alerts</strong>, identifying anomalies and escalating potential incidents in line with established operating procedures.</li>
+        </ul>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="chapter" id="skills">
+    <div class="chapter-head"><span class="chapter-num">03</span><h2>Skills &amp; Tools</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group reveal"><h3>Identity &amp; Access</h3><p>Active Directory, Microsoft MFA, Delinea PAM</p></div>
+      <div class="skill-group reveal"><h3>Endpoint Security</h3><p>Exchange Online Protection, Trend Micro, Trellix</p></div>
+      <div class="skill-group reveal"><h3>Endpoint &amp; Device Management</h3><p>MS Intune, Manage Ops Engine</p></div>
+      <div class="skill-group reveal"><h3>Security &amp; Encryption</h3><p>BitLocker, McAfee</p></div>
+      <div class="skill-group reveal"><h3>Virtualization &amp; Imaging</h3><p>VMware ESXi, Citrix VDI, Acronis, Hiren's BootCD</p></div>
+      <div class="skill-group reveal"><h3>Backup &amp; Recovery</h3><p>Acronis, Veeam Backup &amp; Replication</p></div>
+      <div class="skill-group reveal"><h3>ITSM &amp; Ticketing</h3><p>ServiceNow, BMC Remedy</p></div>
+      <div class="skill-group reveal"><h3>Remote Support</h3><p>Bomgar, Zoho Assist</p></div>
+      <div class="skill-group reveal"><h3>Monitoring &amp; Logging</h3><p>Log Analytics</p></div>
     </div>
   </section>
 
-  <section id="skills">
-    <h2>skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card"><strong>Identity & Access Management</strong><span>Active Directory, Microsoft MFA, Delinea PAM</span></div>
-      <div class="skill-card"><strong>Endpoint Security</strong><span>Exchange Online Protection, Trend Micro, Trellix</span></div>
-      <div class="skill-card"><strong>ITSM & Ticketing</strong><span>ServiceNow, BMC Remedy</span></div>
-      <div class="skill-card"><strong>Endpoint & Device Management</strong><span>MS Intune, Manage Ops Engine</span></div>
-      <div class="skill-card"><strong>Virtualization & Imaging</strong><span>VMware ESXi, Citrix VDI, Acronis, Hiren's BootCD</span></div>
-      <div class="skill-card"><strong>Security & Encryption</strong><span>BitLocker, McAfee</span></div>
-      <div class="skill-card"><strong>Remote Support</strong><span>Bomgar, Zoho Assist</span></div>
-      <div class="skill-card"><strong>Backup & Recovery</strong><span>Acronis, Veeam Backup & Replication</span></div>
-      <div class="skill-card"><strong>Monitoring & Logging</strong><span>Log Analytics</span></div>
-    </div>
-  </section>
-
-  <section id="certifications">
-    <h2>certifications</h2>
+  <section class="chapter" id="certifications">
+    <div class="chapter-head"><span class="chapter-num">04</span><h2>Certifications</h2></div>
     <div class="certs">
-      <div class="cert"><strong>CompTIA A+ Certification</strong><span class="issuer">CompTIA</span><br><span class="when">Jul 2023 – Jul 2029</span></div>
-      <div class="cert"><strong>Cybersecurity Specialization</strong><span class="issuer">Google</span><br><span class="when">Jan 2025</span></div>
+      <div class="cert reveal"><strong>CompTIA A+ Certification</strong><span class="issuer">CompTIA</span><span class="when">Jul 2023 – Jul 2029</span></div>
+      <div class="cert reveal"><strong>Cybersecurity Specialization</strong><span class="issuer">Google</span><span class="when">Jan 2025</span></div>
     </div>
   </section>
 
-  <section id="experience">
-    <h2>experience</h2>
-
-    <div class="job">
-      <div class="role"><h3>Senior IT Engineer</h3><span class="date">Nov 2024 – Present</span></div>
-      <div class="company">Tata Consultancy Services Asia Pacific</div>
-      <ul>
-        <li><strong>Architected and deployed IT solutioning</strong> that met strict compliance and best practices of security standards, aligned with organizational policies while addressing customer needs through tailored implementations.</li>
-        <li><strong>Manage daily vulnerability remediation workflows</strong> within the Keep IT Secure 24 portal, swiftly mitigating critical infrastructure risks and configuration drifts.</li>
-        <li><strong>Collaborated cross-functionally with infrastructure and network teams</strong> to architect and support enterprise network services (DNS, DHCP, firewalls, VPNs, routers, switches), ensuring reliable connectivity for mission-critical operations.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="role"><h3>IT Engineer (Contract)</h3><span class="date">Aug 2023 – Nov 2024</span></div>
-      <div class="company">Olam International</div>
-      <ul>
-        <li>Conducted <strong>on-site technical analysis and incident troubleshooting</strong> across <strong>Windows systems, network and infrastructure components</strong>, delivering secure and stable IT solutions while minimizing operational risk and adhering to security best practices.</li>
-        <li>Collaborated closely with <strong>cross-functional infrastructure and security teams</strong> to <strong>identify, assess and remediate endpoint and system vulnerabilities</strong>, including planning and executing <strong>patch management</strong> activities in production environments.</li>
-      </ul>
-      <div class="achievement"><strong>Key Achievement:</strong> Designed and executed a <strong>phased recovery and remediation plan</strong> that restored endpoints and business operations during the <strong>2024 CrowdStrike outage</strong>, coordinating batch-based recovery until full-service restoration.</div>
-    </div>
-
-    <div class="job">
-      <div class="role"><h3>IT Helpdesk (Contract)</h3><span class="date">Nov 2019 – Aug 2023</span></div>
-      <div class="company">UOB</div>
-      <ul>
-        <li><strong>Administered and enforced access control policies</strong> across enterprise IT infrastructure, including user account provisioning, modification and deprovisioning within <strong>Active Directory environment</strong>.</li>
-        <li><strong>Deployed and configured Trend Micro Endpoint</strong> on end user devices.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="role"><h3>IT Helpdesk (Contract)</h3><span class="date">Jun 2017 – Nov 2019</span></div>
-      <div class="company">NCS</div>
-      <ul>
-        <li>Supported <strong>Identity and Access Management (IAM)</strong> operations, administered, modified and deprovisioned user accounts in accordance with organizational security policies and standards.</li>
-        <li><strong>Monitored security alerts</strong> and documented events, and promptly escalated suspected security threats to the support team.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="role"><h3>IT Helpdesk</h3><span class="date">Apr 2013 – May 2017</span></div>
-      <div class="company">IDS Sdn. Bhd. (Malaysia)</div>
-      <ul>
-        <li>Administered <strong>Role-Based Access Control (RBAC)</strong>, provisioned and maintained role-specific system access in accordance with least-privilege principles.</li>
-        <li>Performed <strong>24/7 continuous monitoring of alerts</strong>, identified anomalies and escalated potential incidents in line with established operation procedures.</li>
-      </ul>
+  <section class="chapter" id="personal projects (Ongoing)">
+    <div class="chapter-head"><span class="chapter-num">05</span><h2>Projects</h2></div>
+    <div class="projects">
+      <div class="project reveal">
+        <h3>Pullball Maze</h3>
+        <p>A web-based maze game where you roll a steel ball through walls to a hole, with three lives, crash penalties and optional save points.</p>
+        <a class="visit" href="https://inertia-maze.vercel.app/">View live project →</a>
+      </div>
+      <div class="project reveal">
+        <h3>Fuji Toner Scanner</h3>
+        <p>A mobile-friendly web app for tracking toner and other printer supplies by scanning or entering part numbers, with colour, compatible models, yield and notes, plus import and export.</p>
+        <a class="visit" href="https://tonercheck.vercel.app/">View live project →</a>
+      </div>
+      <div class="project reveal">
+        <h3>Singapore Photo Spots</h3>
+        <p>An interactive map of 69 photo locations across nine Singapore regions, showing live weather, local time and estimated crowd levels, with itinerary planning tools.</p>
+        <a class="visit" href="https://singapore-in-focus.vercel.app/">View live project →</a>
+      </div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>projects</h2>
-    <div class="job">
-      <div class="role"><h3>Pullball Maze</h3><a href="https://inertia-maze.vercel.app/">./open demo →</a></div>
-      <p>A web-based maze game where you roll a steel ball through walls to a hole, with three lives, crash penalties and optional save points.</p>
+  <section class="chapter" id="education">
+    <div class="chapter-head"><span class="chapter-num">06</span><h2>Education</h2></div>
+    <div class="edu reveal">
+      <strong>SCTP Cybersecurity: Professional Certificate in Network Security and Digital Forensics</strong>
+      <span class="when">Singapore Institute of Management · Jul 2025 – Nov 2025</span>
     </div>
-    <div class="job">
-      <div class="role"><h3>Fuji Toner Scanner</h3><a href="https://tonercheck.vercel.app/">./open demo →</a></div>
-      <p>A mobile-friendly web app for tracking toner and other printer supplies by scanning or entering part numbers, with colour, compatible models, yield and notes, plus import and export.</p>
-    </div>
-    <div class="job">
-      <div class="role"><h3>Singapore Photo Spots</h3><a href="https://singapore-in-focus.vercel.app/">./open demo →</a></div>
-      <p>An interactive map of 69 photo locations across nine Singapore regions, showing live weather, local time and estimated crowd levels, with itinerary planning tools.</p>
+    <div class="edu reveal">
+      <strong>Bachelor of Education (Language and Literature)</strong>
+      <span class="when">University Tun Abdul Razak, Malaysia · Aug 2009 – Aug 2012</span>
     </div>
   </section>
 
-  <section id="education">
-    <h2>education</h2>
-    <div class="edu-item">
-      <div class="role"><span class="school">Singapore Institute of Management</span><span class="date">Jul 2025 – Nov 2025</span></div>
-      <div class="detail">Singapore · SCTP Cybersecurity: Professional Certificate in Network Security and Digital Forensics Programme</div>
-    </div>
-    <div class="edu-item">
-      <div class="role"><span class="school">University Tun Abdul Razak</span><span class="date">Aug 2009 – Aug 2012</span></div>
-      <div class="detail">Malaysia · Bachelor of Education (Language and Literature)</div>
-    </div>
-  </section>
-
-  <section id="competencies">
-    <h2>core_competencies</h2>
-    <ul class="competencies">
-      <li>analytical_thinking &amp; innovation</li>
-      <li>complex_problem_solving</li>
-      <li>critical_thinking &amp; analysis</li>
-      <li>technology_use, monitoring &amp; control</li>
-      <li>data &amp; digital_literacy</li>
-      <li>ethical &amp; moral_reasoning</li>
-      <li>communication &amp; teamwork</li>
-      <li>collaboration &amp; teamwork</li>
-      <li>resilience &amp; adaptability</li>
+  <section class="chapter" id="competencies">
+    <div class="chapter-head"><span class="chapter-num">07</span><h2>Core Competencies</h2></div>
+    <ul class="tags reveal">
+      <li>Analytical thinking &amp; innovation</li>
+      <li>Complex problem solving</li>
+      <li>Critical thinking &amp; analysis</li>
+      <li>Technology use, monitoring &amp; control</li>
+      <li>Data &amp; digital literacy</li>
+      <li>Ethical &amp; moral reasoning</li>
+      <li>Communication &amp; teamwork</li>
+      <li>Collaboration &amp; teamwork</li>
+      <li>Resilience &amp; adaptability</li>
     </ul>
   </section>
 
+  <div class="closing">
+    <p>Thank you for reading.</p>
+    <div class="contact"><a href="https://linkedin.com/in/aaronlam443">Connect on LinkedIn</a></div>
+  </div>
+
 </main>
 
-<footer>
-  <span class="prompt">aaron@resume:~$</span> exit 0 &nbsp;·&nbsp; <a href="https://linkedin.com/in/aaronlam443">LinkedIn</a>
-</footer>
+<script>
+  // Mark the page as JS-enabled so reveal animations apply only when scripts run.
+  document.documentElement.classList.add('js');
+
+  // Reveal sections as they enter the viewport.
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Reading progress bar.
+  var bar = document.getElementById('progress');
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var ratio = max > 0 ? doc.scrollTop / max : 0;
+    bar.style.transform = 'scaleX(' + ratio + ')';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+</script>
 
 </body>
 </html>
